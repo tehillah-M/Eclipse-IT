@@ -1,74 +1,14 @@
 package com.sms.repository;
-
-import java.util.ArrayList;
+import java.sql.SQLException;
 import java.util.List;
 
 import com.sms.model.Student;
 
-public class StudentRepository {
+public interface StudentRepository {
+	boolean add(Student student) throws SQLException;
+	List<Student> findAll()  throws SQLException;
+	Student findById(int id) throws SQLException;
+	boolean upadte(int id, Student student) throws SQLException;
+	boolean delete(int id) throws SQLException;
 
-	
-	
-	public StudentRepository() {
-		// TODO Auto-generated constructor stub
-	}
-	private final List<Student> students = new ArrayList<>() ;
-	
-	public boolean add(Student student) {
-		if(findById(student.getStudentId()) != null || findByEmail(student.getEmail()) != null) {
-			return false;
-		}
-		return students.add(student);
-	}
-	
-	public Student findById(int id) {
-		for(Student student : students) {
-			if(student.getStudentId() == id)  {
-				return student;
-				
-			}
-		}
-		return null;
-	}
-	
-public Student findByEmail(String email) {
-	for(Student student : students) {
-		if(student.getEmail().equalsIgnoreCase(email)) {
-			return student;
-		}
-	}
-	
-	
-	
-	return null;
-}
-
-public List<Student> findAll(){
-	return new ArrayList<>(students);
-}
-
-public boolean update(int id,Student updated) {
-	Student existing = findById(id);
-	if(existing == null) {
-		return false;
-	}
-	Student emailOwner = findByEmail(updated.getEmail());
-	if(emailOwner != null && emailOwner.getStudentId() != id) {
-		return false;
-		}
-	
-	
-	existing.setStudentName(updated.getStudentName());
-	existing.setEmail(updated.getEmail());
-	existing.setDepartment(updated.getDepartment());
-	existing.setPhoneNumber(updated.getPhoneNumber());
-	return true;
-}
-
-
-public boolean delete(int id) {
-	Student existing = findById(id);
-	return existing != null && students.remove(existing);
-}
-	
 }
